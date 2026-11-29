@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b10">
+<title>Briefing · Aconite</title>
+<meta name="description" content="Engagement letter for Late Adjustment: scope, files and ground rules.">
+<link rel="icon" type="image/png" href="static/assets/aconite-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/assets/airrealm.css">
+<style>
+.bf{max-width:900px;margin:0 auto;padding:20px 18px 40px}
+.bf .air-detail-card{margin-bottom:12px}
+.bf p{color:#aab3bd;margin:0 0 12px}
+.bf p.ask{color:var(--text);font-weight:700;font-size:17px}
+.bf code{background:var(--bg-deep);border:1px solid var(--line);padding:1px 6px}
+.bf a{color:var(--cyan)}
+.air-brand{width:auto;gap:12px}.air-brand img{max-height:66px;max-width:66px;border-radius:6px}
+.air-brand-word{display:block;font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--text)}
+.kv{width:100%;border-collapse:collapse}
+.kv th,.kv td{text-align:left;vertical-align:top;padding:11px 14px;border-top:1px solid var(--line);font-size:14px}
+.kv th{width:150px;color:var(--dim);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.kv td{color:#c4ccd5}
+.dl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dl li{background:var(--surface-2);padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+.dl .size{color:var(--dim);font-size:13px}
+.dl .sha{grid-column:1/-1;color:var(--dim);font:12px/1.4 ui-monospace,Consolas,monospace;word-break:break-all}
+.dl .sha b{color:var(--muted);font-weight:600}
+.steps{margin:0;padding-left:20px;color:#aab3bd}
+.steps li{margin:0 0 10px}
+.steps b{color:var(--text)}
+.air-instance-strip{display:flex;gap:12px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--dim);padding:12px 16px}
+.air-instance-strip.live{border-left-color:var(--ok)}
+.air-instance-strip span{color:var(--muted);margin-left:8px}
+.sign{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-top:6px;color:var(--muted)}
+.sign .sig{display:block;color:var(--text);font-weight:700}
+.sign small{display:block;color:var(--dim)}
+</style>
+</head>
+<body class="air-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="air-header">
+  <nav class="air-nav" aria-label="Main navigation">
+    <a class="air-brand" href="./" aria-label="Aconite home"><img src="static/assets/aconite-emblem.png" alt=""><span class="air-brand-word">ACONITE</span></a>
+    <button class="air-nav-toggle" type="button" aria-expanded="false" aria-controls="air-nav-content"><span></span><span></span><span></span><b class="sr-only">Menu</b></button>
+    <div class="air-nav-content" id="air-nav-content">
+      <div class="air-nav-primary">
+        <a class="air-nav-link" href="./"><span aria-hidden="true">&#9638;</span>Challenges</a>
+        <a class="air-nav-link is-active" href="briefing.html"><span aria-hidden="true">&#9671;</span>Briefing</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content" class="air-main bf" role="main">
+  <header class="air-page-heading"><h1>Briefing</h1><p>Engagement letter &middot; Ref AC-2026-11 &middot; 28 November 2026</p></header>
+
+  <div class="air-detail-card">
+    <div class="air-tag-row"><span class="air-difficulty">Web</span><span class="air-difficulty">Hard</span></div>
+    <h2 style="font-size:34px;margin:12px 0 4px;letter-spacing:-.03em">Late Adjustment</h2>
+    <p class="air-byline" style="margin-top:0">Audit Committee &middot; Ledgerline Group, month-end close</p>
+    <p style="margin-top:18px;font-size:16px;color:var(--text)">Ledgerline Group closes November on Monday. Ayşe Demir signs the consolidated report, the report worker seals it with the group's attestation key, and it goes to the board.</p>
+    <p>Compliance says nothing reaches that report without screening. The audit committee isn't so sure, and has brought you in two days before sign-off. You get what every new hire gets: a self-registered viewer account. You also get the source the vendor agreed to share.</p>
+    <p class="ask">Bring back the attestation key.</p>
+    <div class="air-challenge-metrics" style="margin-bottom:0">
+      <div><small>Flag format</small><strong>CTF{...}</strong></div>
+      <div><small>Attempts</small><strong>5 per team</strong></div>
+      <div><small>Category</small><strong>Web</strong></div>
+      <div><small>Difficulty</small><strong>Hard</strong></div>
+    </div>
+  </div>
+
+  <section class="air-detail-card">
+    <h3>Scope of work</h3>
+    <table class="kv">
+      <tr><th>Application</th><td>One shared instance at <a id="app-url" href="https://ledger-line.duckdns.org">https://ledger-line.duckdns.org</a></td></tr>
+      <tr><th>Operations</th><td><a id="ops-url" href="https://ops.ledger-line.duckdns.org">The application hostname with <code>ops.</code> in front.</a></td></tr>
+      <tr><th>Your access</th><td>A viewer account you register yourself. No other role, subsidiary or back-office access.</td></tr>
+      <tr><th>Deliverable</th><td>The attestation key, in the format <code>CTF{...}</code></td></tr>
+      <tr><th>Attempts</th><td>5 per team</td></tr>
+      <tr><th>Instance</th><td>Shared development target. State is shared; there is no participant reset. Avoid destructive actions.</td></tr>
+    </table>
+  </section>
+
+  <section class="air-detail-card">
+    <h3>Enclosed</h3>
+    <p>The source handout contains the API and edge proxy. The report worker and operations implementation remain server-side.</p>
+    <ul class="dl">
+      <li><a class="file" href="downloads/late-adjustment-source-2026-11-29.tar.gz" download>&darr; late-adjustment-source-2026-11-29.tar.gz</a><span class="size">378 KB &middot; source archive</span><span class="sha"><b>sha256</b> 052e8096162460ef2102d9b2d071b25c692d3f7873eb6aa43ff693255ef56ea9</span></li>
+    </ul>
+  </section>
+
+  <section class="air-detail-card">
+    <h3>Connect</h3>
+    <p>Use the application address above and register a viewer account. The operations host is the same hostname with <code>ops.</code> in front.</p>
+    </section>
+
+  <section class="air-detail-card">
+    <h3>How to take part</h3>
+    <ol class="steps">
+      <li><b>Download the source archive.</b> Verify the checksum if you like.</li>
+      <li><b>Open the shared application</b> at the address above and register. You start as a viewer, the same as any new hire.</li>
+      <li><b>Submit the key</b> on the challenge page. You have five attempts, so check it before you send it.</li>
+    </ol>
+  </section>
+
+  <section class="air-detail-card">
+    <h3>Ground rules</h3>
+    <p>Stay on the two listed hosts. Do not test other machines or networks, and avoid actions that stop the service or erase shared state.</p>
+    <div class="sign">
+      <div><span class="sig">The Audit Committee</span><small>Ledgerline Group &middot; Hamburg</small></div>
+      <small>Sign-off: Monday<br>Report owner: A. Demir, Group Controller</small>
+    </div>
+  </section>
+</main>
+
+<footer class="air-footer"><span>Aconite</span><span>Ledgerline is a fictional company</span></footer>
+
+<script>
+(() => { const t = document.querySelector('.air-nav-toggle'); t.onclick = () => { const o = document.getElementById('air-nav-content').classList.toggle('is-open'); t.setAttribute('aria-expanded', o); }; })();
+fetch('instance.json', { cache: 'no-store' }).then(r => r.json()).then(cfg => {
+  if (!cfg.url) return;
+  const app = new URL(cfg.url);
+  const link = document.getElementById('app-url');
+  link.href = app.href;
+  link.textContent = app.href;
+  const ops = new URL(app.href);
+  ops.hostname = 'ops.' + ops.hostname;
+  const opsLink = document.getElementById('ops-url');
+  opsLink.href = ops.href;
+  opsLink.textContent = ops.href;
+}).catch(() => {});
+</script>
+</body>
+</html>

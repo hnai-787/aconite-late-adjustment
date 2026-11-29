@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b10">
+<title>Challenges · Aconite</title>
+<meta name="description" content="Late Adjustment: a hard web challenge. Bring back the attestation key.">
+<link rel="icon" type="image/png" href="static/assets/aconite-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/assets/airrealm.css">
+<style>
+.air-challenge-card{font:inherit;color:inherit}
+.air-challenge-name-link{font-size:16px;font-weight:700}
+.air-challenge-card.is-solved .air-challenge-name-link{color:var(--ok)}
+.air-solved-note{color:var(--ok)}
+.air-instance-strip{display:flex;gap:12px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--dim);padding:12px 16px;margin:0 0 12px}
+.air-instance-strip.is-live{border-left-color:var(--ok)}
+.air-instance-strip span{color:var(--muted)}
+.air-submit-response.is-info{color:var(--gold)}
+.air-file-link{display:inline-flex;gap:14px;align-items:center}
+.air-file-link small{color:var(--dim)}
+.air-submit-input input{width:100%}
+.air-reset{margin:18px 0 0;background:none;border:1px solid var(--line);color:var(--muted);height:34px;padding:0 12px;cursor:pointer}
+.air-reset:hover{color:var(--text)}
+.air-nav-link{text-decoration:none}
+.air-brand{width:auto;gap:12px}.air-brand img{max-height:66px;max-width:66px;border-radius:6px}
+.air-brand-word{display:block;font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--text)}
+.air-challenge-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.air-inline-challenge-identity{display:block;min-width:0}
+.air-challenge-title-row h2{font-size:32px;line-height:1.15;margin:14px 0 6px}
+.air-byline{margin:0;color:var(--muted)}
+.air-points{flex:0 0 auto;align-items:flex-end;padding-top:2px}
+.air-briefing{margin-top:18px}
+#detail{scroll-margin-top:100px}
+.air-challenge-metrics{margin:12px 0 0}
+@media(max-width:430px){.air-challenge-title-row{display:flex;flex-direction:column}.air-points{align-items:flex-start}}
+.air-detail-hidden,.air-empty-state[hidden]{display:none}
+</style>
+</head>
+<body class="air-page air-challenges-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="air-header">
+  <nav class="air-nav" aria-label="Main navigation">
+    <a class="air-brand" href="./" aria-label="Aconite home"><img src="static/assets/aconite-emblem.png" alt=""><span class="air-brand-word">ACONITE</span></a>
+    <button class="air-nav-toggle" type="button" aria-expanded="false" aria-controls="air-nav-content"><span></span><span></span><span></span><b class="sr-only">Menu</b></button>
+    <div class="air-nav-content" id="air-nav-content">
+      <div class="air-nav-primary">
+        <a class="air-nav-link is-active" href="./"><span aria-hidden="true">▦</span>Challenges</a>
+        <a class="air-nav-link" href="briefing.html"><span aria-hidden="true">◇</span>Briefing</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content" class="air-main" role="main">
+<section class="air-wide-shell">
+  <header class="air-page-heading"><h1>Challenges</h1><p>One open item before Ledgerline Group signs off the November close.</p></header>
+
+  <div class="air-instance-strip is-live" id="status"><strong id="st-title">Shared challenge instance</strong><span id="st-text">Use the single in-scope Ledgerline instance. Read the briefing before testing.</span></div>
+
+  <div class="air-challenge-workspace" id="air-challenge-app">
+    <aside class="air-filter-panel">
+      <label class="air-search"><span>⌕</span><input id="search" type="search" placeholder="Search challenges…" autocomplete="off"></label>
+      <h2>Categories</h2>
+      <div class="air-category-filter"><button class="is-active" type="button">All Categories <b>1</b></button><button type="button" disabled>Web <b>1</b></button></div>
+      <div class="air-filter-field">
+        <h2>Status</h2>
+        <select id="status-filter"><option value="">All Statuses</option><option value="unsolved">Unsolved</option><option value="solved">Solved</option></select>
+      </div>
+      <button id="clear" class="air-clear-button" type="button">× Clear filters</button>
+      <button id="reset" class="air-reset" type="button" title="Clear the attempts and solves saved in this browser">Reset local progress</button>
+    </aside>
+
+    <section class="air-challenge-list-panel" aria-label="Challenge list">
+      <div class="air-list-summary"><strong id="count">1 challenge</strong><span>Progress saved in this browser</span></div>
+      <div class="air-challenge-groups" id="groups">
+        <section class="air-category-group">
+          <h2 class="air-category-title">Web</h2>
+          <div class="air-challenge-card" id="card" role="button" tabindex="0">
+            <span><span class="air-challenge-name-link">Late Adjustment</span><br><small>Hard</small></span><b><span id="card-pts">500</span> POINTS</b>
+          </div>
+        </section>
+        <div class="air-empty-state" id="empty" hidden>No challenges match the current filters.</div>
+      </div>
+    </section>
+
+    <section class="air-challenge-detail-panel" id="air-challenge-detail" aria-live="polite">
+      <div class="air-empty-detail" id="empty-detail"><span>◇</span><h2>Select a challenge</h2><p>Challenge details, files, instance information and flag submission will appear here.</p></div>
+
+      <article class="air-challenge-view air-detail-hidden" id="detail">
+        <div class="air-breadcrumb">Challenges / Web / <strong>Late Adjustment</strong></div>
+        <div class="air-detail-card">
+          <header class="air-challenge-title-row">
+            <div class="air-inline-challenge-identity">
+              <div class="air-tag-row"><span class="air-difficulty">Hard</span><span class="air-difficulty">Web</span></div>
+              <h2>Late Adjustment</h2>
+              <p class="air-byline">Ledgerline Group &middot; November close</p>
+            </div>
+            <div class="air-points"><strong id="m-pts">500</strong><small>POINTS</small></div>
+          </header>
+
+                    <section class="air-briefing">
+            <h3>Challenge briefing</h3>
+            <div class="challenge-desc">
+              <p>Ledgerline Group closes November on Monday. Ayşe Demir signs the consolidated report, the report worker seals it with the group's attestation key, and it goes to the board.</p>
+              <p>Compliance says nothing reaches that report without screening. The audit committee isn't so sure, and has brought you in two days before sign-off. You get what every new hire gets: a self-registered viewer account. You also get the source the vendor agreed to share.</p>
+              <p><strong>Bring back the attestation key.</strong></p>
+              <p>The single Ledgerline instance and its operations host are in scope. State is shared, so avoid destructive actions. The <a href="briefing.html" style="color:var(--cyan)">briefing</a> has the target and ground rules.</p>
+            </div>
+          </section>
+
+          <div class="air-challenge-metrics">
+            <div><small>Attempts</small><strong id="m-attempts">0 / 5</strong></div>
+            <div><small>Status</small><strong id="m-status">Open</strong></div>
+            <div><small>Category</small><strong>Web</strong></div>
+            <div><small>Files</small><strong>2</strong></div>
+          </div>
+
+          <section class="air-connection">
+            <h3>Connect to the challenge</h3>
+            <div class="challenge-connection-info">
+              <p style="margin:0 0 8px;color:var(--muted)">Register a viewer account on the shared target. The worker and operations service are hosted components.</p>
+              <div id="conn"><code>https://ledger-line.duckdns.org</code></div>
+              <p style="margin:10px 0 0;color:var(--dim);font-size:13px">Do not stop, reset, or reconfigure the shared instance.</p>
+            </div>
+          </section>
+
+          <section class="air-files">
+            <h3>Files</h3>
+            <div>
+              <a class="air-file-link" href="downloads/late-adjustment-source-2026-11-29.tar.gz" download>↓ late-adjustment-source-2026-11-29.tar.gz <small>API + edge source · 378 KB</small></a>
+              <a class="air-file-link" href="downloads/SHA256SUMS">↓ SHA256SUMS</a>
+            </div>
+          </section>
+
+          <section class="air-submit-section">
+            <h3 id="submit-title">Submit flag</h3>
+            <form class="air-submit-row" id="form" autocomplete="off">
+              <div class="air-submit-input"><input id="flag" class="challenge-input" type="text" placeholder="CTF{...}" aria-label="Flag" spellcheck="false"></div>
+              <div class="air-submit-action"><button id="send" class="air-button" type="submit">Submit</button></div>
+            </form>
+            <div id="note" class="air-submit-response" role="status"></div>
+          </section>
+        </div>
+      </article>
+    </section>
+  </div>
+</section>
+</main>
+
+<footer class="air-footer"><span>Aconite</span><span>Ledgerline is a fictional company</span></footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+    del(k) { try { localStorage.removeItem(k); } catch {} },
+  };
+  let cfg = { points: 500, attempts: 5, flagSha256: '', ip: '', url: '', note: '' };
+  let used = store.get('la-used', 0), solved = store.get('la-solved', false);
+
+  const sha256 = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
+    .map((b) => b.toString(16).padStart(2, '0')).join('');
+
+  function note(kind, text) { const n = $('note'); n.className = 'air-submit-response' + (kind ? ' is-' + kind : ''); n.textContent = text || ''; }
+
+  function filter() {
+    const q = $('search').value.trim().toLowerCase(), st = $('status-filter').value;
+    const show = (!q || 'late adjustment web hard'.includes(q)) && (!st || (st === 'solved') === solved);
+    $('card').closest('section').hidden = !show;
+    $('empty').hidden = show;
+    $('count').textContent = show ? '1 challenge' : '0 challenges';
+  }
+
+  function paint() {
+    $('card').classList.toggle('is-solved', solved);
+    $('card-pts').textContent = $('m-pts').textContent = cfg.points;
+    const left = Math.max(cfg.attempts - used, 0);
+    $('m-attempts').textContent = `${used} / ${cfg.attempts}`;
+    $('m-status').textContent = solved ? 'Solved' : 'Open';
+    $('submit-title').textContent = solved ? 'Flag captured' : 'Submit flag';
+    const open = !!cfg.flagSha256, locked = solved || left === 0 || !open;
+    $('send').disabled = $('flag').disabled = locked;
+    $('send').textContent = solved ? 'Already solved' : 'Submit';
+    if (!open) note('info', 'Flag submission opens with the event.');
+    else if (solved) note('success', 'Correct. You have already solved this challenge.');
+    else if (left === 0) note('error', 'No attempts remaining.');
+    filter();
+  }
+
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const v = $('flag').value.trim();
+    if (!v || solved || used >= cfg.attempts || !cfg.flagSha256) return;
+    used += 1; store.set('la-used', used);
+    if ((await sha256(v)) === cfg.flagSha256) { solved = true; store.set('la-solved', true); paint(); note('success', 'Correct'); }
+    else { paint(); if (used < cfg.attempts) note('error', 'Incorrect'); }
+  });
+
+  const tg = document.querySelector('.air-nav-toggle');
+  tg.onclick = () => { const o = $('air-nav-content').classList.toggle('is-open'); tg.setAttribute('aria-expanded', o); };
+
+  const select = () => {
+    $('empty-detail').classList.add('air-detail-hidden'); $('detail').classList.remove('air-detail-hidden');
+    $('card').classList.add('is-selected');
+    $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  $('card').onclick = select;
+  $('card').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } };
+  $('search').oninput = $('status-filter').onchange = filter;
+  $('clear').onclick = () => { $('search').value = ''; $('status-filter').value = ''; filter(); };
+  $('reset').onclick = () => { store.del('la-used'); store.del('la-solved'); used = 0; solved = false; $('flag').value = ''; note('', ''); paint(); };
+
+  (async () => {
+    try { cfg = { ...cfg, ...(await (await fetch('instance.json', { cache: 'no-store' })).json()) }; } catch {}
+    const live = cfg.url || cfg.ip, st = $('status'), t = $('st-text'), c = $('conn');
+    if (live) {
+      st.classList.add('is-live');
+      $('st-title').textContent = 'Hosted instance live';
+      t.textContent = ''; c.textContent = '';
+      if (cfg.url) { const a = document.createElement('a'); a.href = cfg.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = cfg.url; t.append(a, ' '); c.append(a.cloneNode(true)); }
+      if (cfg.ip) { t.append('Address ' + cfg.ip + '. '); const k = document.createElement('code'); k.textContent = cfg.ip; c.append(k); }
+      t.append(cfg.note || '');
+    }
+    paint();
+  })();
+})();
+</script>
+</body>
+</html>
