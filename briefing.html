@@ -87,10 +87,10 @@
 
   <section class="air-detail-card">
     <h3>Enclosed</h3>
-    <p>The player ZIP contains the API and edge proxy source for white-box analysis. The separate local-build ZIP contains the full Docker deployment stack. The release flag is provisioned by the event operator and is not included in either ZIP.</p>
+    <p>The player ZIP contains the API and edge proxy source for white-box analysis. The separate local-build ZIP is an operator bundle with the full Docker stack, preconfigured secrets, and development certificates. Give testers the player ZIP only.</p>
     <ul class="dl">
       <li><a class="file" href="downloads/late-adjustment-player-2026-11-30.zip" download>&darr; late-adjustment-player-2026-11-30.zip</a><span class="size">399 KB &middot; white-box player source</span><span class="sha"><b>sha256</b> 6b77487e5a385220b3c05c67bc071e0820eb59cfe130fb01e993de809bcd8b65</span></li>
-      <li><a class="file" href="downloads/late-adjustment-local-build-2026-11-30.zip" download>&darr; late-adjustment-local-build-2026-11-30.zip</a><span class="size">411 KB &middot; full local deployment</span><span class="sha"><b>sha256</b> 1fb25e7d4036d9a778905c0ebbc776eb9d8ad785e1e25b206de23bde8d4e8329</span></li>
+      <li><a class="file" href="downloads/late-adjustment-local-build-2026-11-30.zip" download>&darr; late-adjustment-local-build-2026-11-30.zip</a><span class="size">414 KB &middot; organizer local deployment</span><span class="sha"><b>sha256</b> ddc54490751312e96e92ffbc7d61b0b0dac86ef3ce22aee2123b184ecb69e847</span></li>
     </ul>
   </section>
 
@@ -102,10 +102,10 @@
   <section class="air-detail-card">
     <h3>How to take part</h3>
     <ol class="steps">
-      <li><b>Download the player ZIP</b> for white-box analysis and the local-build ZIP for deployment. Verify the checksums if you like.</li>
-      <li><b>Build and start the local stack</b> using the local-build README and the event-provisioned release flag. The services bind to loopback on your computer.</li>
+      <li><b>Use the player ZIP</b> for white-box analysis. The local-build ZIP is for the event operator; verify the player ZIP checksum if you like.</li>
+      <li><b>Start the local stack</b> from the operator bundle with the single Docker Compose command in its README. The services bind to loopback.</li>
       <li><b>Open the application</b> at the address above and register. You start as a viewer, the same as any new hire.</li>
-      <li><b>Submit the key</b> on this page. Its verifier checks the release flag; generate the local stack with the event-provisioned <code>LEDGERLINE_FLAG</code> so both match.</li>
+      <li><b>Submit the key</b> on this page. Its verifier checks the same release flag preloaded in the operator deployment bundle.</li>
     </ol>
   </section>
 
