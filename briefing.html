@@ -76,40 +76,41 @@
   <section class="air-detail-card">
     <h3>Scope of work</h3>
     <table class="kv">
-      <tr><th>Application</th><td>One shared instance at <a id="app-url" href="https://ledger-line.duckdns.org">https://ledger-line.duckdns.org</a></td></tr>
-      <tr><th>Operations</th><td><a id="ops-url" href="https://ops.ledger-line.duckdns.org">The application hostname with <code>ops.</code> in front.</a></td></tr>
+      <tr><th>Application</th><td>Your local instance at <a id="app-url" href="https://ledger-line.duckdns.org">https://ledger-line.duckdns.org</a></td></tr>
+      <tr><th>Operations</th><td><a id="ops-url" href="https://ops.ledger-line.duckdns.org">The local operations console at the hostname with <code>ops.</code> in front.</a></td></tr>
       <tr><th>Your access</th><td>A viewer account you register yourself. No other role, subsidiary or back-office access.</td></tr>
       <tr><th>Deliverable</th><td>The attestation key, in the format <code>CTF{...}</code></td></tr>
       <tr><th>Attempts</th><td>5 per team</td></tr>
-      <tr><th>Instance</th><td>Shared development target. State is shared; there is no participant reset. Avoid destructive actions.</td></tr>
+      <tr><th>Instance</th><td>Build and run the challenge on your own computer. The edge proxy binds to loopback, so the instance is local to that computer.</td></tr>
     </table>
   </section>
 
   <section class="air-detail-card">
     <h3>Enclosed</h3>
-    <p>The source handout contains the API and edge proxy. The report worker and operations implementation remain server-side.</p>
+    <p>The source handout contains the complete locally buildable challenge stack. Follow its README to generate local runtime secrets, build the services, and start the instance.</p>
     <ul class="dl">
-      <li><a class="file" href="downloads/late-adjustment-source-2026-11-29.tar.gz" download>&darr; late-adjustment-source-2026-11-29.tar.gz</a><span class="size">378 KB &middot; source archive</span><span class="sha"><b>sha256</b> 052e8096162460ef2102d9b2d071b25c692d3f7873eb6aa43ff693255ef56ea9</span></li>
+      <li><a class="file" href="downloads/late-adjustment-build-2026-11-30.tar.gz" download>&darr; late-adjustment-build-2026-11-30.tar.gz</a><span class="size">386 KB &middot; source archive</span><span class="sha"><b>sha256</b> 6d039ee0617fd87d7d8f80fcd7ece89331f426f05aaa8d2c4f91f2b335d71460</span></li>
     </ul>
   </section>
 
   <section class="air-detail-card">
     <h3>Connect</h3>
-    <p>Use the application address above and register a viewer account. The operations host is the same hostname with <code>ops.</code> in front.</p>
+    <p>Run the stack on the same computer where you open the application. Both hostnames should resolve to <code>127.0.0.1</code>; if needed, add the hosts-file entry shown in the README. The development certificate is self-signed.</p>
     </section>
 
   <section class="air-detail-card">
     <h3>How to take part</h3>
     <ol class="steps">
-      <li><b>Download the source archive.</b> Verify the checksum if you like.</li>
-      <li><b>Open the shared application</b> at the address above and register. You start as a viewer, the same as any new hire.</li>
-      <li><b>Submit the key</b> on the challenge page. You have five attempts, so check it before you send it.</li>
+      <li><b>Download and extract the source archive.</b> Verify its checksum if you like.</li>
+      <li><b>Build and start the local stack</b> using the commands in its README. The services bind to loopback on your computer.</li>
+      <li><b>Open the application</b> at the address above and register. You start as a viewer, the same as any new hire.</li>
+      <li><b>Submit the key</b> using the event's configured submission path. The built-in page verifier checks the release flag; a randomly generated local flag can differ.</li>
     </ol>
   </section>
 
   <section class="air-detail-card">
     <h3>Ground rules</h3>
-    <p>Stay on the two listed hosts. Do not test other machines or networks, and avoid actions that stop the service or erase shared state.</p>
+    <p>Stay on the two listed local hostnames. The stack is intended to run on your own computer; do not expose its ports to other machines.</p>
     <div class="sign">
       <div><span class="sig">The Audit Committee</span><small>Ledgerline Group &middot; Hamburg</small></div>
       <small>Sign-off: Monday<br>Report owner: A. Demir, Group Controller</small>

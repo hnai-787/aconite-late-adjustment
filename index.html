@@ -108,7 +108,7 @@
               <p>Ledgerline Group closes November on Monday. Ayşe Demir signs the consolidated report, the report worker seals it with the group's attestation key, and it goes to the board.</p>
               <p>Compliance says nothing reaches that report without screening. The audit committee isn't so sure, and has brought you in two days before sign-off. You get what every new hire gets: a self-registered viewer account. You also get the source the vendor agreed to share.</p>
               <p><strong>Bring back the attestation key.</strong></p>
-              <p>The single Ledgerline instance and its operations host are in scope. State is shared, so avoid destructive actions. The <a href="briefing.html" style="color:var(--cyan)">briefing</a> has the target and ground rules.</p>
+              <p>Build the Ledgerline stack locally and access it at the listed hostname, which should resolve to loopback. The <a href="briefing.html" style="color:var(--cyan)">briefing</a> has the complete setup steps and ground rules.</p>
             </div>
           </section>
 
@@ -122,16 +122,16 @@
           <section class="air-connection">
             <h3>Connect to the challenge</h3>
             <div class="challenge-connection-info">
-              <p style="margin:0 0 8px;color:var(--muted)">Register a viewer account on the shared target. The worker and operations service are hosted components.</p>
+              <p style="margin:0 0 8px;color:var(--muted)">Build the complete challenge stack on your computer, then register a viewer account on your local instance.</p>
               <div id="conn"><code>https://ledger-line.duckdns.org</code></div>
-              <p style="margin:10px 0 0;color:var(--dim);font-size:13px">Do not stop, reset, or reconfigure the shared instance.</p>
+              <p style="margin:10px 0 0;color:var(--dim);font-size:13px">The services bind to loopback and are reachable from the computer running Docker.</p>
             </div>
           </section>
 
           <section class="air-files">
             <h3>Files</h3>
             <div>
-              <a class="air-file-link" href="downloads/late-adjustment-source-2026-11-29.tar.gz" download>↓ late-adjustment-source-2026-11-29.tar.gz <small>API + edge source · 378 KB</small></a>
+              <a class="air-file-link" href="downloads/late-adjustment-build-2026-11-30.tar.gz" download>↓ late-adjustment-build-2026-11-30.tar.gz <small>Complete local build · 386 KB</small></a>
               <a class="air-file-link" href="downloads/SHA256SUMS">↓ SHA256SUMS</a>
             </div>
           </section>
@@ -143,6 +143,7 @@
               <div class="air-submit-action"><button id="send" class="air-button" type="submit">Submit</button></div>
             </form>
             <div id="note" class="air-submit-response" role="status"></div>
+            <p style="margin:10px 0 0;color:var(--dim);font-size:13px">This page checks the configured release flag. A separately generated local flag may differ; use the event's configured submission path.</p>
           </section>
         </div>
       </article>
@@ -221,7 +222,7 @@
     const live = cfg.url || cfg.ip, st = $('status'), t = $('st-text'), c = $('conn');
     if (live) {
       st.classList.add('is-live');
-      $('st-title').textContent = 'Hosted instance live';
+      $('st-title').textContent = 'Local challenge address';
       t.textContent = ''; c.textContent = '';
       if (cfg.url) { const a = document.createElement('a'); a.href = cfg.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = cfg.url; t.append(a, ' '); c.append(a.cloneNode(true)); }
       if (cfg.ip) { t.append('Address ' + cfg.ip + '. '); const k = document.createElement('code'); k.textContent = cfg.ip; c.append(k); }
